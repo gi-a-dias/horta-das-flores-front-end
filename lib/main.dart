@@ -1,12 +1,10 @@
 import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
-
 import 'services/mqtt_service.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  MqttService.instance.connect(); // não bloqueia a abertura do app
+  MqttService.instance.connect();
   runApp(const HortaDasFloresApp());
 }
 
@@ -1364,8 +1362,8 @@ class AnalyticsCard extends StatelessWidget {
   const AnalyticsCard({required this.onOpenSensor, super.key});
 
   final VoidCallback onOpenSensor;
-  static const values = [54, 69, 61, 78, 64, 72, 58, 67, 75, 63];
-
+ List<int> get values =>
+    MqttService.instance.moisture.value;
   @override
   Widget build(BuildContext context) {
     return Container(
